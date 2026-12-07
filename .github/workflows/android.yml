@@ -47,7 +47,7 @@ jobs:
           sdkmanager --list_installed
 
       - name: Run JUnit tests
-        run: gradle --no-daemon :app:testDebugUnitTest
+        run: gradle --no-daemon :app:testDebugUnitTest --rerun-tasks
 
       - name: Build debug APK
         run: gradle --no-daemon :app:assembleDebug
