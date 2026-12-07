@@ -9,7 +9,7 @@ class LoginValidatorTest {
     fun validCredentials_returnSuccess() {
         assertEquals(
             LoginResult.SUCCESS,
-            LoginValidator.validate("admin", "123456")
+            LoginValidator.validate("admin", "1234561")
         )
     }
 
