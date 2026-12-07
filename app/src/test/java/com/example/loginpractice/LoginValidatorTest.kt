@@ -5,45 +5,43 @@ import org.junit.Test
 
 class LoginValidatorTest {
 
-    private val validator = LoginValidator()
-
     @Test
-    fun adminAccountIsAccepted() {
+    fun validCredentials_returnSuccess() {
         assertEquals(
-            LoginResult.Success,
-            validator.validate("admin", "123456")
+            LoginResult.SUCCESS,
+            LoginValidator.validate("admin", "123456")
         )
     }
 
     @Test
-    fun studentAccountIsAccepted() {
+    fun wrongPassword_returnInvalidCredentials() {
         assertEquals(
-            LoginResult.Success,
-            validator.validate("student", "123456")
+            LoginResult.INVALID_CREDENTIALS,
+            LoginValidator.validate("admin", "wrong")
         )
     }
 
     @Test
-    fun wrongPasswordIsRejected() {
+    fun emptyUsername_returnEmptyUsername() {
         assertEquals(
-            LoginResult.InvalidCredentials,
-            validator.validate("admin", "111111")
+            LoginResult.EMPTY_USERNAME,
+            LoginValidator.validate("", "123456")
         )
     }
 
     @Test
-    fun emptyUsernameIsRejected() {
+    fun emptyPassword_returnEmptyPassword() {
         assertEquals(
-            LoginResult.EmptyUsername,
-            validator.validate("", "123456")
+            LoginResult.EMPTY_PASSWORD,
+            LoginValidator.validate("admin", "")
         )
     }
 
     @Test
-    fun emptyPasswordIsRejected() {
+    fun wrongUsername_returnInvalidCredentials() {
         assertEquals(
-            LoginResult.EmptyPassword,
-            validator.validate("admin", "")
+            LoginResult.INVALID_CREDENTIALS,
+            LoginValidator.validate("student", "123456")
         )
     }
 }
