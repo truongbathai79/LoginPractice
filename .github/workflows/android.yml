@@ -85,3 +85,19 @@ jobs:
           name: LoginPractice-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: warn
+      - name: Notify Streamlit backend
+        if: always()
+        env:
+          WEBHOOK_URL: ${{ secrets.LAB_WEBHOOK_URL }}
+          WEBHOOK_SECRET: ${{ secrets.LAB_WEBHOOK_SECRET }}
+          REPOSITORY: ${{ github.repository }}
+          BRANCH: ${{ github.ref_name }}
+          COMMIT_SHA: ${{ github.sha }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_NUMBER: ${{ github.run_number }}
+          WORKFLOW_STATUS: ${{ job.status }}
+        run: |
+          curl -X POST "$WEBHOOK_URL" \
+            -H "Content-Type: application/json" \
+            -H "X-Webhook-Secret: $WEBHOOK_SECRET" \
+            -d "{\"repository\":\"$REPOSITORY\",\"branch\":\"$BRANCH\",\"commit_sha\":\"$COMMIT_SHA\",\"run_id\":\"$RUN_ID\",\"run_number\":\"$RUN_NUMBER\",\"status\":\"$WORKFLOW_STATUS\"}"
