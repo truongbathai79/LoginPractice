@@ -22,7 +22,7 @@ class MainActivity : Activity() {
                 password.text.toString()
             )) {
                 LoginResult.SUCCESS ->
-                    message.text = "Đăng nhập thành công!8"
+                    message.text = "Đăng nhập thành công!1"
                 LoginResult.EMPTY_USERNAME ->
                     message.text = "Vui lòng nhập tên đăng nhập."
                 LoginResult.EMPTY_PASSWORD ->
